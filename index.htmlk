@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1769ff">
+<title>Zuppy - Sua rede social</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f7ff;
+  color: #17233c;
+}
+
+header {
+  background: white;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px #0000000c;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: #1769ff;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.logo span {
+  color: #20a5ff;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#1769ff,#55c4ff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.container {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 12px 90px;
+}
+
+.welcome {
+  background: linear-gradient(120deg,#1769ff,#20a5ff);
+  padding: 23px;
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.welcome h2 {
+  margin-bottom: 7px;
+}
+
+.stories {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 15px;
+  background: white;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.story {
+  text-align: center;
+  min-width: 65px;
+  font-size: 12px;
+}
+
+.story .avatar {
+  width: 58px;
+  height: 58px;
+  margin: auto auto 6px;
+  border: 3px solid #2786ff;
+}
+
+.create {
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.create textarea {
+  width: 100%;
+  min-height: 75px;
+  border: 1px solid #dce5f3;
+  border-radius: 12px;
+  padding: 12px;
+  resize: vertical;
+  font: inherit;
+  outline-color: #1769ff;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #1769ff;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.post {
+  background: white;
+  border-radius: 16px;
+  padding: 17px;
+  margin-bottom: 17px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.post-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.post-head small {
+  display: block;
+  color: #8491a6;
+  margin-top: 4px;
+}
+
+.post-content {
+  line-height: 1.5;
+  margin-bottom: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-image {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  border-top: 1px solid #edf0f5;
+  padding-top: 12px;
+}
+
+.actions button {
+  background: transparent;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.actions button.liked {
+  color: #1769ff;
+}
+
+.comment-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.comment-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #dce5f3;
+  border-radius: 9px;
+}
+
+.comment {
+  background: #f3f7ff;
+  border-radius: 10px;
+  padding: 9px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.profile {
+  text-align: center;
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.profile .avatar {
+  width: 85px;
+  height: 85px;
+  font-size: 25px;
+  margin: 0 auto 12px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 22px;
+}
+
+.stats strong {
+  display: block;
+  color: #1769ff;
+  font-size: 21px;
+}
+
+.notification {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: white;
+  box-shadow: 0 -3px 15px #00000012;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px;
+  z-index: 20;
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: #8793a8;
+  font-size: 12px;
+}
+
+.bottom-nav button.active {
+  color: #1769ff;
+}
+
+.bottom-nav span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 3px;
+}
+
+.empty {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 15px;
+  color: #8491a6;
+}
+
+@media(min-width:700px) {
+  .container {
+    margin-top: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Zuppy<span>.</span></div>
+  <div class="avatar" id="headerAvatar">U</div>
+</header>
+
+<main class="container">
+
+<section class="page active" id="home">
+
+  <div class="welcome">
+    <h2>Bem-vindo ao Zuppy! 💙</h2>
+    <p>Conecte-se, compartilhe momentos e faça novas amizades.</p>
+  </div>
+
+  <div class="stories">
+    <div class="story">
+      <div class="avatar">+</div>
+      Seu story
+    </div>
+    <div class="story">
+      <div class="avatar">A</div>
+      Ana
+    </div>
+    <div class="story">
+      <div class="avatar">J</div>
+      João
+    </div>
+    <div class="story">
+      <div class="avatar">M</div>
+      Maria
+    </div>
+  </div>
+
+  <div class="create">
+    <h3 style="margin-bottom:12px">O que está acontecendo?</h3>
+    <textarea id="postText" placeholder="Compartilhe alguma coisa..."></textarea>
+    <button class="primary" onclick="createPost()">Publicar</button>
+  </div>
+
+  <div id="feed"></div>
+</section>
+
+<section class="page" id="videos">
+  <div class="welcome">
+    <h2>Vídeos 🎬</h2>
+    <p>Seu espaço para vídeos e momentos especiais.</p>
+  </div>
+  <div class="empty">
+    <h2>🎥</h2>
+    <p>Em breve você poderá explorar vídeos no Zuppy!</p>
+  </div>
+</section>
+
+<section class="page" id="notifications">
+  <h2 style="margin-bottom:15px">Notificações 🔔</h2>
+  <div class="notification">💙 Bem-vindo à comunidade Zuppy!</div>
+  <div class="notification">✨ Seu espaço para novas amizades começa aqui.</div>
+</section>
+
+<section class="page" id="profile">
+  <div class="profile">
+    <div class="avatar" id="profileAvatar">U</div>
+    <h2 id="profileName">Meu perfil</h2>
+    <p style="color:#8491a6;margin-top:7px">Membro do Zuppy</p>
+
+    <div class="stats">
+      <div><strong id="postCount">0</strong>Publicações</div>
+      <div><strong>0</strong>Seguidores</div>
+      <div><strong>0</strong>Seguindo</div>
+    </div>
+
+    <button class="primary" onclick="changeName()">Editar nome</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="showPage('home',this)">
+    <span>🏠</span>Início
+  </button>
+  <button onclick="showPage('videos',this)">
+    <span>🎬</span>Vídeos
+  </button>
+  <button onclick="showPage('notifications',this)">
+    <span>🔔</span>Avisos
+  </button>
+  <button onclick="showPage('profile',this)">
+    <span>👤</span>Perfil
+  </button>
+</nav>
+
+<script>
+const savedPosts = localStorage.getItem("zuppy_posts");
+let posts = savedPosts ? JSON.parse(savedPosts) : [
+  {
+    id: 1,
+    name: "Equipe Zuppy",
+    text: "Olá! Seja muito bem-vindo à nossa rede social! 💙",
+    likes: 0,
+    liked: false,
+    comments: []
+  }
+];
+
+let userName = localStorage.getItem("zuppy_name") || "Usuário";
+
+function savePosts() {
+  localStorage.setItem("zuppy_posts", JSON.stringify(posts));
+}
+
+function renderFeed() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+
+  posts.slice().reverse().forEach(post => {
+    const article = document.createElement("article");
+    article.className = "post";
+
+    const head = document.createElement("div");
+    head.className = "post-head";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = post.name.charAt(0).toUpperCase();
+
+    const info = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = post.name;
+    const date = document.createElement("small");
+    date.textContent = "No Zuppy";
+    info.append(name, date);
+    head.append(avatar, info);
+
+    const content = document.createElement("p");
+    content.className = "post-content";
+    content.textContent = post.text;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const like = document.createElement("button");
+    like.className = post.liked ? "liked" : "";
+    like.textContent = "💙 Curtir " + post.likes;
+    like.onclick = () => toggleLike(post.id);
+
+    const commentButton = document.createElement("button");
+    commentButton.textContent = "💬 Comentar";
+    commentButton.onclick = () => {
+      const input = article.querySelector("input");
+      input.focus();
+    };
+
+    actions.append(like, commentButton);
+
+    const comments = document.createElement("div");
+    (post.comments || []).forEach(comment => {
+      const item = document.createElement("div");
+      item.className = "comment";
+      item.textContent = comment.name + ": " + comment.text;
+      comments.append(item);
+    });
+
+    const area = document.createElement("div");
+    area.className = "comment-area";
+
+    const input = document.createElement("input");
+    input.placeholder = "Escreva um comentário...";
+
+    const send = document.createElement("button");
+    send.className = "primary";
+    send.style.marginTop = "0";
+    send.textContent = "Enviar";
+    send.onclick = () => addComment(post.id, input.value);
+
+    area.append(input, send);
+    article.append(head, content, actions, comments, area);
+    feed.append(article);
+  });
+
+  document.getElementById("postCount").textContent = posts.filter(p => p.name === userName).length;
+}
+
+function createPost() {
+  const field = document.getElementById("postText");
+  const text = field.value.trim();
+
+  if (!text) {
+    alert("Escreva algo antes de publicar!");
+    return;
+  }
+
+  posts.push({
+    id: Date.now(),
+    name: userName,
+    text: text,
+    likes: 0,
+    liked: false,
+    comments: []
+  });
+
+  field.value = "";
+  savePosts();
+  renderFeed();
+}
+
+function toggleLike(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+
+  savePosts();
+  renderFeed();
+}
+
+function addComment(id, text) {
+  if (!text.trim()) return;
+
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+
+  post.comments.push({
+    name: userName,
+    text: text.trim()
+  });
+
+  savePosts();
+  renderFeed();
+}
+
+function showPage(page, button) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+function changeName() {
+  const name = prompt("Qual é o seu nome?", userName);
+
+  if (name && name.trim()) {
+    userName = name.trim();
+    localStorage.setItem("zuppy_name", userName);
+    updateProfile();
+  }
+}
+
+function updateProfile() {
+  document.getElementById("profileName").textContent = userName;
+  document.getElementById("profileAvatar").textContent = userName.charAt(0).toUpperCase();
+  document.getElementById("headerAvatar").textContent = userName.charAt(0).toUpperCase();
+}
+
+updateProfile();
+renderFeed();
+</script>
+
+</body>
+</html>
